@@ -3,7 +3,6 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
-#include <QUrl>
 
 int main(int argc, char* argv[])
 {
@@ -13,14 +12,10 @@ int main(int argc, char* argv[])
     RobotArmController controller;
     engine.rootContext()->setContextProperty("robotController", &controller);
 
-    const QUrl url(QStringLiteral("qrc:/PrecisionArm/qml/Main.qml"));
-    QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,
-        &app, [url](QObject* obj, const QUrl& objUrl) {
-            if (!obj && url == objUrl) {
-                QCoreApplication::exit(-1);
-            }
-        }, Qt::QueuedConnection);
+    engine.loadFromModule("PrecisionArm", "Main");
+    if (engine.rootObjects().isEmpty()) {
+        return -1;
+    }
 
-    engine.load(url);
     return app.exec();
 }
