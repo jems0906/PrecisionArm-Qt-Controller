@@ -1,0 +1,9 @@
+build/
+build-ninja/
+build-ucrt64/
+dist/
+tools/
+.vscode/
+*.user
+*.qtc_clangd/
+CMakeUserPresets.json
